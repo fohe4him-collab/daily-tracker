@@ -138,56 +138,6 @@ textarea{min-height:76px;resize:vertical}
 .dline em{font-style:normal;display:block;font-size:.8rem;color:var(--gold)}
 .toast{position:fixed;left:50%;bottom:calc(96px + env(safe-area-inset-bottom));transform:translateX(-50%);background:#222;color:#fff;padding:10px 16px;border-radius:12px;z-index:50;font-size:.9rem;max-width:90%;text-align:center}
 .warn{background:#fdecea;border:1px solid #f0c3bd;color:#7a2a20;border-radius:12px;padding:10px 12px;margin-bottom:12px;font-size:.88rem}
-/* 대시보드(동기부여) */
-.hero{border-radius:18px;padding:16px 16px 14px;color:#fff;margin-bottom:14px;box-shadow:0 6px 18px rgba(0,0,0,.12)}
-.hero.red{background:linear-gradient(135deg,#a8352a,#d4553f)}
-.hero.amber{background:linear-gradient(135deg,#b86a0c,#e0962b)}
-.hero.green{background:linear-gradient(135deg,#1f5529,#3a7f46)}
-.hero.gold{background:linear-gradient(135deg,#a77a1f,#d9a93f)}
-.hero .t{font-size:1.3rem;font-weight:800}
-.hero .big{font-size:3.2rem;font-weight:800;line-height:1.05;margin-top:2px}
-.hero .big small{font-size:1.3rem;opacity:.8;margin-left:2px}
-.hero .pace{position:relative;height:14px;background:rgba(255,255,255,.28);border-radius:99px;margin:12px 0 26px}
-.hero .pace>i{display:block;height:100%;background:#fff;border-radius:99px}
-.hero .s{font-size:.95rem;font-weight:600}
-.hero .s2{font-size:.85rem;opacity:.9;margin-top:4px}
-.hero .warnline{background:rgba(0,0,0,.2);border-radius:10px;padding:8px 10px;margin-top:10px;font-weight:700}
-.mk{position:absolute;top:-5px;bottom:-5px;width:3px;margin-left:-1px;background:#1d2a20;border-radius:2px}
-.hero .mk{background:#fff;box-shadow:0 0 0 1.5px rgba(0,0,0,.35)}
-.mk span{position:absolute;top:calc(100% + 3px);left:0;white-space:nowrap;font-size:.72rem;font-weight:700;color:var(--ink)}
-.hero .mk span{color:#fff}
-.cnt{background:var(--red);color:#fff;border-radius:99px;padding:1px 9px;font-size:.85rem}
-.todo{display:flex;align-items:center;gap:10px;border:1.5px solid #f0c9c2;background:#fff7f5;border-radius:14px;padding:10px 12px;min-height:56px;margin-top:8px;cursor:pointer;user-select:none}
-.todo .no{width:26px;height:26px;border-radius:50%;background:#fbe3df;color:var(--red);font-size:.8rem;font-weight:700;display:grid;place-items:center;flex:none}
-.todo .nm{flex:1;word-break:keep-all}
-.todo .go{background:var(--g);color:#fff;border-radius:10px;padding:7px 10px;font-size:.85rem;font-weight:700;white-space:nowrap}
-.donechips{margin-top:10px;display:flex;flex-wrap:wrap;align-items:center;gap:6px}
-.donechips .dc{background:var(--g2);color:var(--g);border-radius:99px;padding:3px 10px;font-size:.82rem;font-weight:700;cursor:pointer}
-.wtop{display:flex;align-items:baseline;justify-content:space-between;gap:8px}
-.bignum{font-size:2rem;font-weight:800}
-.gap{font-size:1.1rem;font-weight:800;white-space:nowrap}
-.gap.bad,.sline b.bad,.wk b.bad{color:var(--red)}
-.gap.ok,.sline b.ok{color:var(--g)}
-.wbar{position:relative;height:16px;background:#e8ece6;border-radius:99px;margin:10px 0 28px}
-.wbar>i{display:block;height:100%;background:var(--g);border-radius:99px}
-.days7{display:grid;grid-template-columns:repeat(7,1fr);gap:5px}
-.days7>div{border-radius:10px;padding:5px 0;text-align:center;font-size:.7rem;background:#eef1ec;color:var(--mut);line-height:1.3}
-.days7>div b{display:block;font-size:1.05rem;color:var(--ink)}
-.days7 .d0{background:#fbe3df;color:var(--red)}.days7 .d0 b{color:var(--red)}
-.days7 .dlow{background:#fdf0d8}.days7 .dmid{background:#e1eee3}
-.days7 .dfull{background:var(--g);color:#dfeee1}.days7 .dfull b{color:#fff}
-.days7 .dtoday{outline:2px solid var(--gold);outline-offset:1px}
-.days7 .dfut{opacity:.45}
-.alert{background:#fdecea;border:1px solid #f0c3bd;color:#7a2a20;border-radius:12px;padding:9px 12px;margin-top:10px;font-size:.9rem}
-.weak{margin-top:12px}
-.wk,.sline{display:flex;justify-content:space-between;gap:10px;padding:7px 0;border-bottom:1px dashed var(--line);font-size:.92rem}
-.wk:last-child{border:0}
-.wk span{word-break:keep-all}
-.wk b,.sline b{white-space:nowrap}
-.btn.wide{width:100%;margin-top:12px}
-.cols .col.low i{background:var(--red)}
-nav button{position:relative}
-nav button em{position:absolute;top:4px;left:calc(50% + 8px);background:var(--red);color:#fff;font-style:normal;font-size:.68rem;font-weight:700;border-radius:99px;min-width:18px;height:18px;line-height:18px;padding:0 5px}
 @media (min-width:700px){html{font-size:18px}}
 </style>
 </head>
@@ -255,7 +205,7 @@ const TABS=[['today','✅','오늘'],['dash','📊','대시보드'],['ds','📋'
 function headTitle(){const n=new Date();return `매일 체크 · 활성화 대시보드<small>${S.profile.name?esc(S.profile.name)+' 님 · ':''}${md(n)} ${DAYS[(n.getDay()+6)%7]}요일</small>`}
 function render(keepScroll){
   const y=window.scrollY;
-  $('#tabs').innerHTML=TABS.map(t=>`<button data-act="tab" data-t="${t[0]}" class="${U.tab===t[0]?'on':''}"><b>${t[1]}</b>${t[2]}${t[0]==='today'&&countDay(T())<10?`<em>${10-countDay(T())}</em>`:''}</button>`).join('');
+  $('#tabs').innerHTML=TABS.map(t=>`<button data-act="tab" data-t="${t[0]}" class="${U.tab===t[0]?'on':''}"><b>${t[1]}</b>${t[2]}</button>`).join('');
   $('#ttl').innerHTML=headTitle();
   const v={today:viewToday,dash:viewDash,ds:viewDS,sp:viewSP,hist:viewHist}[U.tab]();
   $('#view').innerHTML=(storageOK?'':'<div class="warn">⚠ 이 브라우저에서는 저장이 막혀 있어요. 기록이 사라질 수 있으니 [기록]에서 백업을 받아 두세요.</div>')+v;
@@ -290,82 +240,31 @@ function viewToday(){
   return h}
 
 /* --- 대시보드 --- */
-function NOW(){return new Date()}
-function dayPace(now){const h=now.getHours()+now.getMinutes()/60;return Math.max(0,Math.min(1,(h-8)/(21-8)))}
-function mk(p,label){p=Math.max(0,Math.min(100,p));return `<b class="mk" style="left:${p}%"><span style="transform:translateX(${p>=80?-100:p<=20?0:-50}%)">${label}</span></b>`}
+function ring(p,label,txt){const c=2*Math.PI*34,pp=Math.max(0,Math.min(1,p||0));
+  return`<div class="ring"><svg viewBox="0 0 80 80"><circle cx="40" cy="40" r="34" fill="none" stroke="#e8ece6" stroke-width="9"/><circle cx="40" cy="40" r="34" fill="none" stroke="#266431" stroke-width="9" stroke-linecap="round" stroke-dasharray="${c*pp} ${c}" transform="rotate(-90 40 40)"/></svg><div class="v">${txt}</div><div class="l">${label}</div></div>`}
 function viewDash(){
-  const now=NOW(),t=ymd(now),done=countDay(t),left=10-done,frac=dayPace(now),exp=Math.min(10,Math.round(10*frac));
-  const ws=monOf(now),st=weekStats(ws),sk=streak(),yday=countDay(ymd(addDays(now,-1)));
-  const mins=Math.max(0,21*60-(now.getHours()*60+now.getMinutes()));
-  const first=Object.keys(S.daily).sort()[0]||t,fs=first<t?first:t;
-  let eff=0;for(let k=0;k<7;k++){const key=ymd(addDays(ws,k));if(key<=t&&key>=fs)eff++}
-  let lv,title,sub;
-  if(done>=10){lv='gold';title='오늘 10개 모두 완료! 👏';sub='이 리듬이 SP를 만듭니다. 내일도 그대로 이어가세요.'}
-  else if(frac===0){lv='green';title='오늘 할 일 10개';sub='아침 8시부터 하루가 시작돼요. 첫 체크로 출발하세요.'}
-  else if(frac>=1){lv=done>=7?'amber':'red';title=`오늘 ${left}개를 못 했어요`;sub=`하루가 거의 끝났어요. 지금 하나라도 하면 ${done+1}/10이 됩니다.`}
-  else if(done>=exp){lv='green';title=`${done}/10 · 순조로워요`;sub=`지금 시각 기준선은 ${exp}개, 잘 따라가고 있어요. 이 속도를 지키세요.`}
-  else if(exp-done<=2){lv='amber';title=`${exp-done}개 뒤처졌어요`;sub=`지금쯤 ${exp}개는 했어야 해요. 아직 ${left}개 남았어요.`}
-  else{lv='red';title=`${exp-done}개나 뒤처졌어요`;sub=`하루의 ${Math.round(frac*100)}%가 지났는데 ${done*10}%만 했어요. 지금 바로 하나씩 시작하세요.`}
-  let warn='';
-  if(done===0&&yday>0)warn=`⚠ 오늘 체크하지 않으면 ${sk}일 연속 기록이 끊겨요`;
-  else if(done===0&&yday===0&&frac>0&&fs<ymd(addDays(now,-1)))warn='⚠ 어제도 오늘도 0개예요. 흐름이 끊기고 있어요';
-  else if(sk>1)warn=`🔥 ${sk}일 연속 체크 중`;
-  let h=`<div class="hero ${lv}"><div class="t">${title}</div><div class="big">${done}<small>/10</small></div>
-   <div class="pace"><i style="width:${done*10}%"></i>${frac>0&&frac<1&&done<10?mk(exp*10,'지금 기준 '+exp+'개'):''}</div>
-   <div class="s">${sub}</div>${done<10&&mins>0&&frac>0?`<div class="s2">오늘 마감(밤 9시)까지 ${Math.floor(mins/60)}시간 ${mins%60}분</div>`:''}${warn?`<div class="warnline">${warn}</div>`:''}</div>`;
-  // 아직 안 한 일
-  const todo=[],dn=[];for(let i=0;i<10;i++)(isOn(t,i)?dn:todo).push(i);
-  if(todo.length){h+=`<div class="card"><h2>아직 안 한 일 <span class="cnt">${todo.length}개</span><span class="sub">누르면 바로 체크</span></h2>`;
-    todo.forEach(i=>{h+=`<div class="todo" data-act="dtog" data-i="${i}"><span class="no">${i+1}</span><span class="nm">${esc(S.items[i])}</span><span class="go">했어요 ✓</span></div>`});
-    if(dn.length)h+=`<div class="donechips"><span class="muted">한 일</span>${dn.map(i=>`<span class="dc" data-act="dtog" data-i="${i}">✓ ${i+1}</span>`).join('')}</div>`;
-    h+='</div>'}
-  // 이번 주 성적표
-  const wexp=Math.max(0,eff-1)*10+exp,gap=st.done-wexp;
-  h+=`<div class="card"><h2>이번 주 성적표 <span class="sub">${md(ws)} ~ ${md(addDays(ws,6))}</span></h2>
-   <div class="wtop"><div><b class="bignum">${st.done}</b><span class="muted"> / 70개</span></div><div class="gap ${gap<0?'bad':'ok'}">${gap<0?`${-gap}개 뒤처짐`:gap>0?`${gap}개 앞서감`:'딱 기준선'}</div></div>
-   <div class="wbar"><i style="width:${st.done/70*100}%"></i>${mk(wexp/70*100,'지금까지 기준 '+wexp+'개')}</div><div class="days7">`;
-  for(let k=0;k<7;k++){const key=ymd(addDays(ws,k)),c=countDay(key),fut=key>t,isT=key===t,pre=key<fs;
-    const cls=fut||pre?'dfut':c===10?'dfull':(c===0&&!isT)?'d0':c<5?'dlow':'dmid';
-    h+=`<div class="${cls}${isT?' dtoday':''}">${DAYS[k]}<b>${fut||pre?'·':c}</b>${pre?'시작 전':!fut&&c===0&&!isT?'안 함':''}</div>`}
+  const t=T(),now=new Date(),ws=monOf(now),st=weekStats(ws),tc=countDay(t),pt=tc/10;
+  let msg=pt>=1?'오늘 10개를 모두 해내셨어요! 정말 잘하셨습니다 👏':pt>=.5?'절반을 넘었어요. 조금만 더 힘내세요!':pt>0?'시작이 반입니다. 하나씩 해볼까요?':'오늘의 첫 체크를 해볼까요?';
+  let h=`<div class="cheer">${msg}</div>`;
+  let mDone=0,mDays=0;for(let d=new Date(now.getFullYear(),now.getMonth(),1);d<=now;d=addDays(d,1)){mDays++;mDone+=countDay(ymd(d))}
+  h+=`<div class="card"><h2>일일 체크</h2><div class="rings">${ring(pt,'오늘',tc+'/10')}${ring(st.rate||0,'이번 주',st.rate==null?'-':Math.round(st.rate*100)+'%')}${ring(mDays?mDone/(mDays*10):0,'이번 달',mDays?Math.round(mDone/(mDays*10)*100)+'%':'-')}</div>
+  <div class="kpi" style="margin-top:12px"><div><b>${streak()}일</b><span>연속 체크</span></div><div><b>${st.done}개</b><span>이번 주 체크</span></div><div><b>${mDone}개</b><span>이번 달 체크</span></div></div></div>`;
+  h+=`<div class="card"><h2>항목별 이번 주 <span class="sub">${st.days}일 중</span></h2>`;
+  for(let i=0;i<10;i++){const p=st.days?st.per[i]/st.days:0;h+=`<div class="hbar"><span class="t">${i+1}. ${esc(S.items[i])}</span><div class="pbar ${p>=1?'gold':''}"><i style="width:${p*100}%"></i></div><span class="n">${st.per[i]}/${st.days}</span></div>`}
   h+='</div>';
-  const zero=[];for(let k=0;k<st.days;k++){const key=ymd(addDays(ws,k));if(key!==t&&key>=fs&&countDay(key)===0)zero.push(DAYS[k])}
-  if(zero.length)h+=`<div class="alert">이번 주 하나도 체크하지 않은 날: <b>${zero.join(', ')}요일</b></div>`;
-  const weak=[...Array(10).keys()].filter(i=>st.per[i]<eff).sort((a,b)=>st.per[a]-st.per[b]||a-b).slice(0,3);
-  if(weak.length){h+='<div class="weak"><div class="muted">이번 주 가장 소홀한 항목</div>';weak.forEach(i=>{h+=`<div class="wk"><span>${i+1}. ${esc(S.items[i])}</span><b class="${st.per[i]===0?'bad':''}">${eff}일 중 ${st.per[i]}번</b></div>`});h+='</div>'}
-  h+='</div>';
-  h+=spPace(now)+dsNudge();
-  // 최근 6주 흐름
-  h+='<div class="card"><h2>최근 6주 흐름</h2><div class="cols">';
-  for(let k=5;k>=0;k--){const w=addDays(ws,-7*k),pre=ymd(addDays(w,6))<fs;let dd=0,dc=0;for(let j=0;j<7;j++){const key=ymd(addDays(w,j));if(key<=t&&key>=fs){dd++;dc+=countDay(key)}}const s={rate:dd?dc/(dd*10):null},r=s.rate==null||pre?0:s.rate;
-    h+=`<div class="col ${k===0?'now':''} ${!pre&&s.rate!=null&&r<.5&&k>0?'low':''}"><b>${pre?'':s.rate==null?'':Math.round(r*100)+'%'}</b><i style="height:${Math.max(3,r*88)}px"></i>${w.getMonth()+1}/${w.getDate()}</div>`}
-  h+='</div><div class="muted" style="margin-top:6px">주별 달성률 · 50% 아래는 빨간 막대 · 날짜는 그 주 월요일</div></div>';
-  return h}
-function spPace(now){
-  const ym=ym0(now),b=`sp.${ym}.`,tt=spTotals(ym),goalSet=g(b+'goal')!=='',goal=num(g(b+'goal',2500))||2500;
-  const dim=new Date(now.getFullYear(),now.getMonth()+1,0).getDate(),d=now.getDate(),wi=Math.min(3,Math.floor((d-1)/7));
-  let h=`<div class="card"><h2>${now.getMonth()+1}월 SP 목표 <span class="sub">목표 ${fmt(goal)}점${goalSet?'':' (기본값)'}</span></h2>`;
-  if(tt.total===0)return h+`<div class="alert">이번 달 점수를 아직 하나도 적지 않았어요. 점수를 적어야 목표까지 얼마나 남았는지 보여요.</div><button class="btn pri wide" data-act="tab" data-t="sp">SP계획에 점수 적기</button></div>`;
-  const expPts=goal*d/dim,gap=tt.total-expPts,proj=tt.total/d*dim,remain=dim-d+1,need=Math.max(0,(goal-tt.total)/remain);
-  h+=`<div class="wtop"><div><b class="bignum">${fmt(tt.total)}</b><span class="muted"> / ${fmt(goal)}점</span></div><div class="gap ${tt.total>=goal||gap>=0?'ok':'bad'}">${tt.total>=goal?'목표 달성!':gap<0?`${fmt(Math.round(-gap))}점 부족`:`${fmt(Math.round(gap))}점 앞섬`}</div></div>
-  <div class="wbar"><i style="width:${Math.min(1,tt.total/goal)*100}%"></i>${mk(expPts/goal*100,'오늘까지 기준 '+fmt(Math.round(expPts))+'점')}</div>`;
-  if(tt.total<goal)h+=`<div class="sline"><span>이 속도면 월말 예상</span><b class="${proj<goal?'bad':'ok'}">${fmt(Math.round(proj))}점 ${proj<goal?'(목표 미달)':'(달성 가능)'}</b></div>
-   <div class="sline"><span>목표까지 남은 점수</span><b>${fmt(goal-tt.total)}점</b></div>
-   <div class="sline"><span>남은 ${remain}일, 하루에 필요한 점수</span><b class="bad">${fmt(Math.round(need))}점</b></div>`;
-  const miss=[];for(let k=0;k<wi;k++){if(num(g(`${b}w.${k}.ppv`))+num(g(`${b}w.${k}.dlv`))===0)miss.push(k+1)}
-  if(miss.length)h+=`<div class="alert">${miss.join(', ')}주차 점수가 비어 있어요. 적지 않으면 예상이 실제보다 낮게 나와요.</div>`;
-  return h+`<button class="btn wide" data-act="tab" data-t="sp">SP계획 열기</button></div>`}
-function dsNudge(){
+  h+='<div class="card"><h2>최근 6주 달성률</h2><div class="cols">';
+  for(let k=5;k>=0;k--){const w=addDays(ws,-7*k),s=weekStats(w),r=s.rate==null?0:s.rate;
+    h+=`<div class="col ${k===0?'now':''}"><b>${s.rate==null?'':Math.round(r*100)+'%'}</b><i style="height:${Math.max(3,r*88)}px"></i>${w.getMonth()+1}/${w.getDate()}</div>`}
+  h+='</div><div class="muted" style="margin-top:6px">막대 아래 날짜는 그 주 월요일입니다</div></div>';
+  // DS
   let r=1;for(let k=3;k>=1;k--){if(S.ds[k]&&Object.keys(S.ds[k]).length){r=k;break}}
-  const names=[],unc=[];let met=0;
-  for(let k=0;k<10;k++){const n=g(`ds.${r}.cand.${k}.name`);if(n){names.push(n);if(!g(`ds.${r}.cand.${k}.c`))unc.push(n);if(g(`ds.${r}.cand.${k}.m`))met++}}
-  const ex=DS_EXEC.filter((_,k)=>g(`ds.${r}.ex.${k}`)).length;
-  let h=`<div class="card"><h2>DS 활성화 <span class="chip">${r}회차</span><span class="sub">고객 10명 확보</span></h2>`;
-  if(!names.length)return h+`<div class="alert">신규고객 후보를 아직 한 명도 안 적었어요. 10명 리스트가 활성화의 출발점입니다.</div><button class="btn pri wide" data-act="godsr" data-r="${r}">후보 10명 적으러 가기</button></div>`;
-  h+=`<div class="wtop"><div><b class="bignum">${met}</b><span class="muted"> / 10명 만남</span></div><div class="gap ${met>=10?'ok':'bad'}">${met>=10?'달성!':`${10-met}명 더`}</div></div>
-  <div class="sline"><span>후보 리스트</span><b class="${names.length<10?'bad':'ok'}">${names.length}/10명${names.length<10?` (${10-names.length}칸 비어 있음)`:''}</b></div>
-  <div class="sline"><span>실행 체크</span><b class="${ex<7?'bad':'ok'}">${ex}/7</b></div>`;
-  if(unc.length)h+=`<div class="alert">아직 연락 안 한 후보 <b>${unc.length}명</b>: ${unc.slice(0,6).map(esc).join(', ')}${unc.length>6?' 외':''}</div>`;
-  return h+`<button class="btn wide" data-act="godsr" data-r="${r}">DS활성화 열기</button></div>`}
+  const act=DS_ACTS.filter((_,k)=>g(`ds.${r}.act.${k}`)).length,ex=DS_EXEC.filter((_,k)=>g(`ds.${r}.ex.${k}`)).length;
+  let cn=0,cc=0,cm=0;for(let k=0;k<10;k++){if(g(`ds.${r}.cand.${k}.name`))cn++;if(g(`ds.${r}.cand.${k}.c`))cc++;if(g(`ds.${r}.cand.${k}.m`))cm++}
+  const bar=(l,n,tot)=>`<div class="hbar"><span class="t">${l}</span><div class="pbar ${n>=tot?'gold':''}"><i style="width:${n/tot*100}%"></i></div><span class="n">${n}/${tot}</span></div>`;
+  h+=`<div class="card"><h2>DS 활성화 <span class="chip">${r}회차</span></h2>${bar('활성화 액션',act,5)}${bar('후보 적기',cn,10)}${bar('후보 연락',cc,10)}${bar('후보 만남',cm,10)}${bar('실행 체크',ex,7)}<div class="muted" style="margin-top:8px">${g(`ds.${r}.name`)?esc(g(`ds.${r}.name`))+' · ':''}${g(`ds.${r}.spd`)?'SP 목표일 '+esc(g(`ds.${r}.spd`)):'SP 목표일 미입력'}</div></div>`;
+  const ym=ym0(now);
+  h+=`<div class="card"><h2>SP 활동계획 <span class="sub">${now.getMonth()+1}월</span></h2>${spSummary(ym)}</div>`;
+  return h}
 
 /* --- DS 활성화 --- */
 const inp=(p,a)=>`<input type="text" data-p="${p}" value="${esc(g(p))}" ${a||''}>`;
@@ -466,8 +365,6 @@ document.addEventListener('click',e=>{
     case 'cell':if(toggle(ds.d,+ds.i)){U.sel=ds.d;render(true)}break;
     case 'note':{const wk=ymd(monOf(pd(U.sel))),k=wk+'_'+ds.i;U.noteOpen[k]=!U.noteOpen[k];render(true);if(U.noteOpen[k]){const i=document.querySelector(`[data-note="${ds.i}"]`);i&&i.focus()}break}
     case 'dsr':U.dsRound=+ds.r;render();break;
-    case 'dtog':if(toggle(T(),+ds.i))render(true);break;
-    case 'godsr':U.dsRound=+ds.r;U.tab='ds';render();break;
     case 'spm':{const[y,m]=U.spMonth.split('-').map(Number);U.spMonth=ym0(new Date(y,m-1+ +ds.n,1));render();break}
     case 'hm':{const[y,m]=U.histMonth.split('-').map(Number);U.histMonth=ym0(new Date(y,m-1+ +ds.n,1));U.histSel=null;render();break}
     case 'hsel':U.histSel=ds.d;render(true);break;
